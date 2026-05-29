@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="dark" />
+<title>Lux186 Website 2.0 — Complete Wireframe</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        crimson: '#DC143C',
+        babyblue: '#89CFF0',
+        deepblack: '#0A0A0F',
+        gold: '#FFD700',
+        navy: '#12121f',
+        navylight: '#1a1a2e',
+        navylighter: '#222240',
+        surface: '#16162b',
+      },
+      fontFamily: {
+        display: ['Orbitron', 'monospace'],
+        body: ['Inter', 'sans-serif'],
+      }
+    }
+  }
+};
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #12121f; color: #e0e0e8; margin:0; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #12121f; }
+  ::-webkit-scrollbar-thumb { background: #333360; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #89CFF0; }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(137,207,240,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(137,207,240,0.04) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .wireframe-box {
+    border: 1px dashed #89CFF0;
+    background: rgba(137,207,240,0.03);
+    position: relative;
+    transition: all 0.3s ease;
+  }
+  .wireframe-box:hover {
+    background: rgba(137,207,240,0.07);
+    border-color: #b0dfff;
+  }
+
+  .annotation {
+    color: #DC143C;
+    font-style: italic;
+    font-size: 0.7rem;
+    line-height: 1.3;
+  }
+  .responsive-note {
+    color: #FFD700;
+    font-size: 0.65rem;
+    line-height: 1.3;
+  }
+  .component-label {
+    color: #fff;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  @keyframes pulse-gold {
+    0%, 100% { box-shadow: 0 0 4px #FFD700, 0 0 8px rgba(255,215,0,0.4); opacity: 1; }
+    50% { box-shadow: 0 0 8px #FFD700, 0 0 16px rgba(255,215,0,0.6); opacity: 0.7; }
+  }
+  .gold-dot {
+    width: 8px; height: 8px;
+    background: #FFD700;
+    border-radius: 50%;
+    display: inline-block;
+    animation: pulse-gold 2s ease-in-out infinite;
+    cursor: pointer;
+    position: relative;
+  }
+  .gold-dot-tooltip {
+    display: none;
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1a1a2e;
+    border: 1px solid #FFD700;
+    color: #FFD700;
+    font-size: 0.6rem;
+    padding: 4px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    z-index: 100;
+    pointer-events: none;
+  }
+  .gold-dot:hover .gold-dot-tooltip { display: block; }
+
+  .spec-tab-btn {
+    padding: 6px 14px;
+    font-size: 0.7rem;
+    font-family: 'Orbitron', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: 1px solid #333360;
+    background: transparent;
+    color: #888;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-radius: 4px 4px 0 0;
+  }
+  .spec-tab-btn.active {
+    background: #1a1a2e;
+    color: #89CFF0;
+    border-color: #89CFF0;
+    border-bottom-color: #1a1a2e;
+  }
+  .spec-content { display: none; }
+  .spec-content.active { display: block; }
+
+  .sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.8rem;
+    color: #aaa;
+    border-left: 3px solid transparent;
+  }
+  .sidebar-link:hover { background: rgba(137,207,240,0.08); color: #e0e0e8; }
+  .sidebar-link.active {
+    background: rgba(220,20,60,0.12);
+    color: #fff;
+    border-left-color: #DC143C;
+  }
+
+  .device-btn {
+    padding: 5px 12px;
+    font-size: 0.65rem;
+    font-family: 'Orbitron', monospace;
+    border: 1px solid #333360;
+    background: transparent;
+    color: #888;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .device-btn.active {
+    background: rgba(137,207,240,0.15);
+    color: #89CFF0;
+    border-color: #89CFF0;
+  }
+
+  .hexagon {
+    width: 90px; height: 78px;
+    background: rgba(137,207,240,0.08);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    display: flex; align-items: center; justify-content: center;
+    border: none;
+    position: relative;
+  }
+  .hex-border {
+    width: 94px; height: 82px;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    background: rgba(137,207,240,0.3);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .circle-portal {
+    width: 70px; height: 70px;
+    border-radius: 50%;
+    border: 1px dashed #89CFF0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .triangle-portal {
+    width: 70px; height: 62px;
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+    background: rgba(137,207,240,0.08);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #89CFF0, transparent);
+    margin: 12px 0;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .page-content { animation: fadeIn 0.3s ease; }
+
+  .spec-table { width: 100%; border-collapse: collapse; font-size: 0.7rem; }
+  .spec-table th {
+    text-align: left; padding: 6px 10px;
+    background: rgba(137,207,240,0.06);
+    color: #89CFF0; font-weight: 600;
+    border-bottom: 1px solid #333360;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .spec-table td {
+    padding: 5px 10px;
+    border-bottom: 1px solid rgba(51,51,96,0.4);
+    color: #bbb;
+  }
+
+  .status-badge {
+    font-size: 0.55rem;
+    padding: 1px 6px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+  }
+
+  /* MASTER FIX: All children of [data-nav] elements get pointer-events: none */
+  [data-nav] * {
+    pointer-events: none !important;
+  }
+  [data-nav] {
+    cursor: pointer !important;
+    pointer-events: auto !important;
+    -webkit-tap-highlight-color: rgba(220,20,60,0.3);
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: all 0.3s ease;
+  }
+  [data-nav]:hover {
+    border-color: #DC143C !important;
+    box-shadow: 0 0 20px rgba(220,20,60,0.4);
+    transform: scale(1.04);
+  }
+  [data-nav]:active {
+    border-color: #FFD700 !important;
+    box-shadow: 0 0 25px rgba(255,215,0,0.5);
+    transform: scale(0.97);
+  }
+
+  .portal-clickable {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    min-width: 100px;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+  }
+  .portal-clickable:hover {
+    transform: scale(1.05);
+    border-color: #DC143C !important;
+    background: rgba(220,20,60,0.08);
+    box-shadow: 0 0 12px rgba(220,20,60,0.4), 0 0 24px rgba(220,20,60,0.2);
+    z-index: 5;
+  }
+  .portal-clickable:active {
+    border-color: #FFD700 !important;
+    box-shadow: 0 0 16px rgba(255,215,0,0.6);
+  }
+  .portal-clickable .portal-enter-badge {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    position: absolute;
+    bottom: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.45rem;
+    color: #DC143C;
+    font-family: 'Orbitron', monospace;
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+  }
+  .portal-clickable:hover .portal-enter-badge {
+    opacity: 1;
+  }
+
+  .wf-nav-link {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 2px 4px;
+    border-radius: 3px;
+  }
+  .wf-nav-link:hover {
+    color: #DC143C !important;
+    text-shadow: 0 0 8px rgba(220,20,60,0.5);
+  }
+
+  /* constellation portal fixes */
+  .constellation-portal {
+    cursor: pointer !important;
+    position: absolute;
+    z-index: 10;
+    transition: all 0.3s ease;
+    pointer-events: auto !important;
+  }
+  .constellation-portal::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    z-index: 5;
+  }
+  .constellation-portal * {
+    pointer-events: none !important;
+  }
+  .constellation-portal:hover {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 8px rgba(220,20,60,0.6));
+  }
+  .constellation-portal:active {
+    filter: drop-shadow(0 0 12px rgba(255,215,0,0.8));
+  }
+  .constellation-portal .portal-tooltip {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1a1a2e;
+    border: 1px solid #DC143C;
+    color: #DC143C;
+    font-size: 0.45rem;
+    padding: 2px 6px;
+    border-radius: 3px;
+    white-space: nowrap;
+    z-index: 100;
+    pointer-events: none;
+    font-family: 'Orbitron', monospace;
+  }
+  .constellation-portal:hover .portal-tooltip {
+    opacity: 1;
+  }
+
+  /* portal-card-click fixes */
+  .portal-card-click * {
+    pointer-events: none !important;
+  }
+  .portal-card-click {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease;
+  }
+  .portal-card-click:hover {
+    transform: translateY(-3px);
+    border-color: #DC143C !important;
+    box-shadow: 0 4px 16px rgba(220,20,60,0.3);
+  }
+  .portal-card-click:active {
+    border-color: #FFD700 !important;
+    box-shadow: 0 0 12px rgba(255,215,0,0.5);
+  }
+  .portal-card-click .card-arrow {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .portal-card-click:hover .card-arrow {
+    opacity: 1;
+  }
+
+  /* cross-link fixes */
+  .cross-link * {
+    pointer-events: none !important;
+  }
+  .cross-link {
+    cursor: pointer;
+    color: #89CFF0;
+    text-decoration: none;
+    border-bottom: 1px dotted #89CFF044;
+    transition: all 0.3s ease;
+  }
+  .cross-link:hover {
+    color: #DC143C;
+    border-bottom-color: #DC143C;
+    text-shadow: 0 0 6px rgba(220,20,60,0.3);
+  }
+
+  .breadcrumb-bar {
+    height: 28px;
+    background: rgba(18,18,31,0.95);
+    border-bottom: 1px solid #333360;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    font-size: 0.6rem;
+    font-family: 'Orbitron', monospace;
+    color: #666;
+    letter-spacing: 0.08em;
+    position: relative;
+    overflow: hidden;
+  }
+  .breadcrumb-bar .breadcrumb-text {
+    z-index: 2;
+    position: relative;
+  }
+  .breadcrumb-bar .breadcrumb-sweep {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #DC143C44, transparent);
+    z-index: 1;
+    transition: none;
+  }
+  @keyframes breadcrumbSweep {
+    0% { width: 0; left: 0; opacity: 1; }
+    50% { width: 100%; left: 0; opacity: 0.7; }
+    100% { width: 0; left: 100%; opacity: 0; }
+  }
+  .breadcrumb-sweep.active {
+    animation: breadcrumbSweep 0.8s ease-out forwards;
+  }
+
+  .ico { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .ico-4 { width: 1rem; height: 1rem; font-size: 0.85rem; }
+  .ico-5 { width: 1.25rem; height: 1.25rem; font-size: 1rem; }
+  .ico-3 { width: 0.75rem; height: 0.75rem; font-size: 0.65rem; }
+
+  /* Portal card big */
+  .portal-card-big {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 130px;
+    min-height: 130px;
+    padding: 20px 16px;
+    border: 1px dashed #89CFF0;
+    border-radius: 12px;
+    background: rgba(137,207,240,0.05);
+    transition: all 0.3s ease;
+    position: relative;
+    -webkit-tap-highlight-color: rgba(220,20,60,0.3);
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .portal-card-big * {
+    pointer-events: none !important;
+  }
+  .portal-card-big:hover {
+    transform: scale(1.08);
+    border-color: #DC143C;
+    box-shadow: 0 0 20px rgba(220,20,60,0.4), 0 0 40px rgba(220,20,60,0.15);
+    background: rgba(220,20,60,0.08);
+  }
+  .portal-card-big:active {
+    transform: scale(0.96);
+    border-color: #FFD700;
+    box-shadow: 0 0 25px rgba(255,215,0,0.5);
+  }
+  .portal-card-icon {
+    font-size: 32px;
+    line-height: 1;
+  }
+  .portal-card-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.65rem;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .portal-card-enter {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.45rem;
+    color: #DC143C;
+    letter-spacing: 0.1em;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .portal-card-big:hover .portal-card-enter {
+    opacity: 1;
+  }
+
+  @media (max-width: 767px) {
+    .sidebar-desktop { display: none; }
+    .main-area { margin-left: 0 !important; }
+  }
+</style>
+</head>
+<body data-id="0" class="min-h-screen">
+
+<!-- MOBILE SIDEBAR OVERLAY -->
+<div data-id="1" id="mobile-sidebar-overlay" class="fixed inset-0 bg-black/60 z-40 hidden md:hidden"></div>
+<nav data-id="2" id="mobile-sidebar" class="fixed top-0 left-0 h-full w-64 bg-navy z-50 transform -translate-x-full transition-transform duration-300 md:hidden overflow-y-auto" style="border-right:1px solid #333360;">
+  <div data-id="3" class="flex items-center justify-between p-4 border-b border-[#333360]">
+    <span data-id="4" class="font-display text-xs text-babyblue tracking-widest">PAGES</span>
+    <button data-id="5" id="close-mobile-sidebar" class="p-2 text-gray-400 hover:text-white"><span data-id="6" class="ico ico-5">✕</span></button>
+  </div>
+  <div data-id="7" class="p-3 space-y-1" id="mobile-nav-links"></div>
+</nav>
+
+<!-- TOP BAR -->
+<header data-id="8" class="fixed top-0 left-0 right-0 z-30 bg-navy/95 backdrop-blur border-b border-[#333360]" style="height:52px;">
+  <div data-id="9" class="flex items-center h-full px-3 md:px-5 gap-3">
+    <button data-id="10" id="open-mobile-sidebar" class="md:hidden p-1.5 text-gray-400 hover:text-white"><span data-id="11" class="ico ico-5">☰</span></button>
+    <div data-id="12" class="flex items-center gap-2 flex-shrink-0">
+      <span data-id="13" class="ico ico-4 text-crimson">📐</span>
+      <h1 data-id="14" class="font-display text-[0.6rem] md:text-xs text-white tracking-[0.15em] whitespace-nowrap">LUX186 <span data-id="15" class="text-babyblue">WIREFRAME</span> <span data-id="16" class="hidden sm:inline">BLUEPRINT</span></h1>
+    </div>
+    <!-- LEGEND -->
+    <div data-id="17" class="hidden lg:flex items-center gap-4 ml-4 text-[0.6rem]">
+      <span data-id="18" class="flex items-center gap-1"><span data-id="19" class="w-4 h-0 border-t border-dashed border-babyblue inline-block"></span><span data-id="20" class="text-gray-400">Layout</span></span>
+      <span data-id="21" class="flex items-center gap-1"><span data-id="22" class="w-4 h-0 border-t border-dashed border-crimson inline-block"></span><span data-id="23" class="text-gray-400">Interaction</span></span>
+      <span data-id="24" class="flex items-center gap-1"><span data-id="25" class="gold-dot" style="width:6px;height:6px;animation:pulse-gold 2s infinite;"></span><span data-id="26" class="text-gray-400">Motion</span></span>
+      <span data-id="27" class="flex items-center gap-1"><span data-id="28" class="text-white font-semibold">Aa</span><span data-id="29" class="text-gray-400">Labels</span></span>
+    </div>
+    <!-- DEVICE TOGGLES -->
+    <div data-id="30" class="flex items-center gap-1.5 ml-auto">
+      <button data-id="31" class="device-btn" data-device="375"><span data-id="32" class="ico ico-3 mr-1">📱</span><span data-id="33" class="hidden sm:inline">Mobile</span></button>
+      <button data-id="34" class="device-btn" data-device="768"><span data-id="35" class="ico ico-3 mr-1">📱</span><span data-id="36" class="hidden sm:inline">Tablet</span></button>
+      <button data-id="37" class="device-btn active" data-device="1440"><span data-id="38" class="ico ico-3 mr-1">🖥</span><span data-id="39" class="hidden sm:inline">Desktop</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- BREADCRUMB BAR -->
+<div data-id="40" id="breadcrumb-bar" class="fixed top-[52px] left-0 right-0 z-29 breadcrumb-bar md:ml-56" style="z-index:25;">
+  <div data-id="41" class="breadcrumb-sweep" id="breadcrumb-sweep"></div>
+  <span data-id="42" class="breadcrumb-text" id="breadcrumb-text">LUX186 &gt; HOME</span>
+</div>
+
+<!-- SIDEBAR (DESKTOP) -->
+<aside data-id="43" class="sidebar-desktop fixed top-[52px] left-0 bottom-0 w-56 bg-navy/80 border-r border-[#333360] overflow-y-auto z-20 hidden md:block">
+  <div data-id="44" class="p-3 pt-4">
+    <div data-id="45" class="text-[0.55rem] font-display text-gray-500 tracking-[0.2em] uppercase mb-3 px-3">Pages</div>
+    <div data-id="46" class="space-y-0.5" id="desktop-nav-links"></div>
+  </div>
+  <!-- Sidebar Footer -->
+  <div data-id="47" class="absolute bottom-0 left-0 right-0 p-3 border-t border-[#333360] text-center">
+    <div data-id="48" class="text-[0.5rem] text-gray-600 font-display tracking-widest">LUX186 v2.0</div>
+    <div data-id="49" class="text-[0.45rem] text-gray-700 mt-1">8 PAGES · COMPLETE</div>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main data-id="50" class="main-area pt-[80px] md:ml-56 min-h-screen">
+  <div data-id="51" class="p-4 md:p-6 lg:p-8">
+    <!-- Wireframe Preview Container -->
+    <div data-id="52" id="wireframe-container" class="mx-auto transition-all duration-500" style="max-width:100%;">
+      <div data-id="53" id="page-content" class="grid-bg rounded-lg border border-[#333360] p-4 md:p-6 min-h-[600px]">
+        <!-- Pages rendered here by JS -->
+      </div>
+    </div>
+  </div>
+  <footer data-id="54" class="text-center py-6 text-gray-600 text-xs border-t border-[#333360] mt-4">
+    Made by Copilot
+  </footer>
+</main>
+
+<script>
+// Icons are inline — no external library needed
+
+// =========== ICON MAP ===========
+var iconMap = {
+  'crown': '👑',
+  'eye': '👁',
+  'layers': '🃏',
+  'audio-lines': '〰️',
+  'sparkles': '✨',
+  'gem': '💎',
+  'book-open': '📖',
+  'network': '🌐',
+  'layout-dashboard': '📐',
+  'menu': '☰',
+  'x': '✕',
+  'arrow-right': '→',
+  'smartphone': '📱',
+  'tablet': '📱',
+  'monitor': '🖥',
+  'youtube': '▶',
+  'globe': '🌍',
+  'search': '🔍',
+  'shield': '🛡',
+  'flame': '🔥',
+  'lock': '🔒',
+  'arrow-up': '⬆',
+  'bookmark': '🔖',
+  'play': '▶',
+  'pause': '⏸',
+  'volume-2': '🔊',
+  'filter': '⚙',
+  'skip-back': '⏮',
+  'skip-forward': '⏭',
+  'music': '🎵',
+  'stamp': '🔏'
+};
+
+function getIcon(name, sizeClass, colorStyle) {
+  var emoji = iconMap[name] || '◆';
+  var sc = sizeClass || 'ico-4';
+  var cs = colorStyle || '';
+  return '<span class="ico ' + sc + '" ' + (cs ? 'style="color:' + cs + '"' : '') + '>' + emoji + '</span>';
+}
+
+// =========== DATA ===========
+var pages = [
+  { id:'home', name:'Home', icon:'crown', status:'Complete', statusColor:'#22c55e' },
+  { id:'oracle', name:'Oracle', icon:'eye', status:'Complete', statusColor:'#22c55e' },
+  { id:'tarot', name:'Tarot', icon:'layers', status:'Complete', statusColor:'#22c55e' },
+  { id:'frequencies', name:'Frequencies', icon:'audio-lines', status:'Complete', statusColor:'#22c55e' },
+  { id:'queen-energy', name:'Queen Energy', icon:'sparkles', status:'Complete', statusColor:'#22c55e' },
+  { id:'artifacts', name:'Artifacts', icon:'gem', status:'Complete', statusColor:'#22c55e' },
+  { id:'codex', name:'Codex', icon:'book-open', status:'Complete', statusColor:'#22c55e' },
+  { id:'portal-hub', name:'Portal Hub', icon:'network', status:'Complete', statusColor:'#22c55e' }
+];
+
+var activePage = 'home';
+var activeDevice = '1440';
+var lastNavSource = 'sidebar';
+
+// =========== NAVIGATE FUNCTION (SINGLE SOURCE OF TRUTH) ===========
+function navigateToPage(pageId, source) {
+  if (!pages.find(function(p) { return p.id === pageId; })) return;
+  source = source || 'sidebar';
+  lastNavSource = source;
+  activePage = pageId;
+  updateBreadcrumb(pageId, source === 'portal');
+  renderAll();
+  closeMobileSidebar();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// =========== BREADCRUMB ===========
+function updateBreadcrumb(pageId, isPortalNav) {
+  var page = pages.find(function(p) { return p.id === pageId; });
+  var name = page ? page.name.toUpperCase() : pageId.toUpperCase();
+  document.getElementById('breadcrumb-text').innerHTML = 'LUX186 &gt; ' + name;
+  if (isPortalNav) {
+    var sweep = document.getElementById('breadcrumb-sweep');
+    sweep.classList.remove('active');
+    void sweep.offsetWidth;
+    sweep.classList.add('active');
+    setTimeout(function() { sweep.classList.remove('active'); }, 900);
+  }
+}
+
+// =========== NAV RENDERING ===========
+function renderNav(containerId) {
+  var c = document.getElementById(containerId);
+  c.innerHTML = '';
+  pages.forEach(function(p, i) {
+    var link = document.createElement('div');
+    link.className = 'sidebar-link' + (activePage === p.id ? ' active' : '');
+    link.dataset.page = p.id;
+    var iconColor = activePage === p.id ? '#DC143C' : '#666';
+    link.innerHTML = getIcon(p.icon, 'ico-4', iconColor) +
+      '<span class="flex-1">' + p.name + '</span>' +
+      '<span class="status-badge" style="background:' + p.statusColor + '22;color:' + p.statusColor + '">' + p.status + '</span>';
+    link.addEventListener('click', function() {
+      navigateToPage(p.id, 'sidebar');
+    });
+    c.appendChild(link);
+  });
+}
+
+// =========== WIREFRAME SECTIONS BUILDER ===========
+function wb(label, content, annotation, responsiveNote, motionTriggers) {
+  var dots = (motionTriggers||[]).map(function(t) { return '<span class="gold-dot ml-1"><span class="gold-dot-tooltip">' + t + '</span></span>'; }).join('');
+  return '<div class="wireframe-box rounded p-3 mb-3">' +
+    '<div class="flex items-start justify-between mb-2 flex-wrap gap-2">' +
+      '<span class="component-label">' + label + '</span>' +
+      '<div class="flex items-center gap-1">' + dots + '</div>' +
+    '</div>' +
+    '<div class="text-gray-400 text-[0.7rem] leading-relaxed mb-2">' + content + '</div>' +
+    (annotation ? '<div class="annotation flex items-start gap-1"><span class="ico ico-3" style="color:#DC143C;flex-shrink:0;margin-top:2px;">→</span>' + annotation + '</div>' : '') +
+    (responsiveNote ? '<div class="responsive-note mt-1 flex items-start gap-1"><span class="ico ico-3" style="color:#FFD700;flex-shrink:0;margin-top:2px;">📱</span>' + responsiveNote + '</div>' : '') +
+  '</div>';
+}
+
+function specPanel(pageId, specs) {
+  var tabs = ['Layout','Components','Interactions','Responsive'];
+  var tabBtns = tabs.map(function(t) { return '<button class="spec-tab-btn ' + (t==='Layout'?'active':'') + '" data-spec-tab="' + pageId + '-' + t + '">' + t + '</button>'; }).join('');
+  var tabContents = tabs.map(function(t) { return '<div class="spec-content ' + (t==='Layout'?'active':'') + '" id="spec-' + pageId + '-' + t + '">' + (specs[t]||'') + '</div>'; }).join('');
+  return '<div class="mt-6 border border-[#333360] rounded-lg overflow-hidden">' +
+    '<div class="flex flex-wrap gap-0 border-b border-[#333360] bg-navy/50 px-2 pt-2">' + tabBtns + '</div>' +
+    '<div class="p-4 text-[0.72rem] text-gray-300 leading-relaxed bg-surface/50">' + tabContents + '</div>' +
+  '</div>';
+}
+
+function specTable(rows) {
+  var keys = Object.keys(rows[0]);
+  var header = '<thead><tr>' + keys.map(function(k) { return '<th>' + k + '</th>'; }).join('') + '</tr></thead>';
+  var body = '<tbody>' + rows.map(function(r) { return '<tr>' + keys.map(function(k) { return '<td>' + r[k] + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody>';
+  return '<table class="spec-table">' + header + body + '</table>';
+}
+
+// =========== PAGE RENDERERS ===========
+var pageRenderers = {
+  home: function() {
+    var wireframe =
+      '<div class="page-content">' +
+        '<div class="flex items-center gap-3 mb-5">' +
+          getIcon('crown','ico-5','#DC143C') +
+          '<h2 class="font-display text-lg text-white tracking-widest">HOME</h2>' +
+          '<span class="text-gray-500 text-xs">— The Sovereign Landing</span>' +
+        '</div>' +
+        '<div class="section-divider"></div>' +
+        wb('Navigation Bar',
+          '<div class="flex items-center gap-3 text-[0.6rem] text-gray-500">' +
+            '<div class="wireframe-box !mb-0 px-2 py-1 !border-solid">CREST LOGO</div>' +
+            '<div class="flex gap-2 flex-wrap">' +
+              '<span class="wf-nav-link text-babyblue" data-nav="oracle">Oracle</span>' +
+              '<span class="wf-nav-link text-babyblue" data-nav="tarot">Tarot</span>' +
+              '<span class="wf-nav-link text-babyblue" data-nav="frequencies">Frequencies</span>' +
+              '<span class="wf-nav-link text-babyblue" data-nav="queen-energy">Queen Energy</span>' +
+              '<span class="wf-nav-link text-babyblue" data-nav="artifacts">Artifacts</span>' +
+              '<span class="wf-nav-link text-babyblue" data-nav="codex">Codex</span>' +
+              '<span class="wf-nav-link text-babyblue" data-nav="portal-hub">Portal Hub</span>' +
+            '</div>' +
+            '<div class="ml-auto wireframe-box !mb-0 px-3 py-1 !border-crimson text-crimson text-[0.6rem]" data-nav="portal-hub">Enter the Realm</div>' +
+          '</div>',
+          'Hover-glow on nav links, 0.3s crimson underline slide. Fixed top, z-index: 1000. All nav links are clickable portals.',
+          'Collapses to hamburger menu on mobile (<768px)',
+          ['Nav hover glow','CTA pulse']
+        ) +
+        wb('Hero Section — Full Viewport',
+          '<div class="flex flex-col items-center py-6">' +
+            '<div class="w-28 h-28 rounded-full border-2 border-dashed border-babyblue flex items-center justify-center mb-3">' +
+              '<span class="text-[0.5rem] text-gray-500 text-center">Royal Crest<br/>Eternal Signature</span>' +
+            '</div>' +
+            '<div class="text-babyblue font-display text-sm tracking-[0.3em] mb-3">THE SOVEREIGN DIGITAL REALM</div>' +
+            '<div class="flex gap-3">' +
+              '<div class="wireframe-box !mb-0 px-3 py-1 text-[0.6rem] !border-crimson text-white" data-nav="oracle">Begin Your Journey</div>' +
+              '<div class="wireframe-box !mb-0 px-3 py-1 text-[0.6rem] text-babyblue" data-nav="codex">Explore the Codex</div>' +
+            '</div>' +
+          '</div>',
+          'Parallax background layers, cosmic particle field, delayed entrance animation 1.2s. Tagline typewriter reveal. CTAs navigate to pages.',
+          'Stacks vertically on mobile, CTAs full-width',
+          ['Parallax scroll','Particle field','Delayed entrance 1.2s','Tagline typewriter']
+        ) +
+        wb('Sovereign Statement',
+          '<div class="text-center py-4 border border-dashed border-gold/30 mx-8 rounded">' +
+            '<div class="text-gold text-[0.6rem] font-display tracking-widest mb-1">QUEEN JORDYN\'S DECLARATION</div>' +
+            '<div class="text-[0.6rem] text-gray-500 max-w-md mx-auto">Ceremonial statement text block with cosmic border treatment</div>' +
+          '</div>',
+          'Scroll-triggered fade-in, cosmic border glow pulse 3s cycle',
+          'Full-width on all breakpoints, padding reduces on mobile',
+          ['Scroll fade-in','Border glow pulse']
+        ) +
+        wb('Featured Portals Grid',
+          '<div class="flex justify-center gap-6 flex-wrap py-4">' +
+            [['Oracle','👁','oracle'],['Tarot','🃏','tarot'],['Frequencies','〰️','frequencies']].map(function(p) {
+              return '<div class="portal-card-big" data-nav="' + p[2] + '" role="button" tabindex="0">' +
+                '<div class="portal-card-icon">' + p[1] + '</div>' +
+                '<div class="portal-card-title">' + p[0] + '</div>' +
+                '<div class="portal-card-enter">ENTER →</div>' +
+              '</div>';
+            }).join('') +
+          '</div>',
+          'Hover: scale 1.08 + crimson border glow. Click: navigate to respective page wireframe. "ENTER →" badge appears on hover.',
+          'Single column on mobile, 3-col on desktop',
+          ['Hover scale+glow','Click navigation','Enter badge']
+        ) +
+        wb('Cosmic Ticker',
+          '<div class="overflow-hidden py-2 border-t border-b border-dashed border-babyblue/20">' +
+            '<div class="text-[0.55rem] text-gold/60 tracking-[0.4em] font-display whitespace-nowrap">✦ THE REALM EXPANDS ✦ SOVEREIGNTY IS ETERNAL ✦ FREQUENCY ALIGNED ✦ THE CODEX SPEAKS ✦</div>' +
+          '</div>',
+          'Auto-scroll marquee effect, pause on hover. Speed: 40px/s.',
+          'Same behavior all breakpoints',
+          ['Auto-scroll','Hover pause']
+        ) +
+        wb('Footer',
+          '<div class="flex items-center justify-between text-[0.55rem] text-gray-600 py-2 flex-wrap gap-2">' +
+            '<span>CREST LOGO</span>' +
+            '<div class="flex gap-2"><span class="wf-nav-link text-babyblue" data-nav="oracle">Oracle</span><span class="wf-nav-link text-babyblue" data-nav="tarot">Tarot</span><span class="wf-nav-link text-babyblue" data-nav="portal-hub">Portal Hub</span></div>' +
+            '<div class="flex gap-2">' + getIcon('youtube','ico-3','') + ' ' + getIcon('globe','ico-3','') + '</div>' +
+            '<span>© Queen Jordyn — Lux186</span>' +
+          '</div>',
+          'Minimal cosmic aesthetic, consistent across all pages. Footer links also navigate.',
+          'Stacks vertically on mobile',
+          []
+        ) +
+      '</div>';
+    var specs = {
+      Layout: '<p class="mb-3 text-babyblue font-display text-[0.65rem]">Grid & Flex Structure</p>' +
+        specTable([
+          {Section:'Nav Bar',Structure:'Flex row, justify-between',Spacing:'px-6 py-4','Z-Index':'1000'},
+          {Section:'Hero',Structure:'Flex column, center-aligned',Spacing:'py-20 min-h-screen','Z-Index':'1'},
+          {Section:'Statement',Structure:'Centered block, max-w-3xl',Spacing:'py-16 px-8','Z-Index':'1'},
+          {Section:'Portals Grid',Structure:'CSS Grid 3-col, gap-8',Spacing:'py-16','Z-Index':'1'},
+          {Section:'Ticker',Structure:'Overflow hidden, animated translateX',Spacing:'py-4','Z-Index':'2'},
+          {Section:'Footer',Structure:'Flex row, justify-between',Spacing:'px-6 py-8','Z-Index':'1'}
+        ]),
+      Components: specTable([
+          {Component:'Logo Crest',Type:'SVG/Image',Description:'Eternal Signature Edition — animated entrance'},
+          {Component:'Nav Links',Type:'Clickable portals',Description:'7 main navigation links — click navigates to page wireframe'},
+          {Component:'CTA Primary',Type:'Portal button',Description:'"Enter the Realm" → Portal Hub page'},
+          {Component:'Hero CTAs',Type:'Portal buttons',Description:'"Begin Your Journey" → Oracle, "Explore the Codex" → Codex page'},
+          {Component:'Portal Cards',Type:'Interactive cards',Description:'3 featured rectangular portal cards — click navigates'},
+          {Component:'Cosmic Ticker',Type:'Marquee',Description:'CSS-animated scrolling text band'},
+          {Component:'Social Icons',Type:'Icon links',Description:'YouTube, Website external links'}
+        ]),
+      Interactions: specTable([
+          {Element:'Nav Links',Trigger:'Click',Behavior:'Navigate to corresponding page wireframe',Duration:'instant'},
+          {Element:'Nav Links',Trigger:'Hover',Behavior:'0.3s crimson underline slide from left',Duration:'300ms'},
+          {Element:'CTA Button',Trigger:'Click',Behavior:'Navigate to Portal Hub',Duration:'instant'},
+          {Element:'Hero Crest',Trigger:'Load',Behavior:'Fade-in + scale from 0.8 with delay',Duration:'1.2s'},
+          {Element:'Portal Cards',Trigger:'Hover',Behavior:'Scale 1.08 + crimson glow + "ENTER →" badge',Duration:'300ms'},
+          {Element:'Portal Cards',Trigger:'Click',Behavior:'Navigate to respective page wireframe',Duration:'instant'},
+          {Element:'Ticker',Trigger:'Hover',Behavior:'Pause animation',Duration:'while hovered'},
+          {Element:'Statement',Trigger:'Scroll',Behavior:'Fade-in when 30% in viewport',Duration:'600ms'}
+        ]),
+      Responsive: specTable([
+          {Breakpoint:'< 768px (Mobile)',Changes:'Hamburger menu, hero stacks, portals 1-col, footer stacks, ticker text smaller'},
+          {Breakpoint:'768–1023px (Tablet)',Changes:'Nav visible, hero compact, portals 2-col, footer 2-row'},
+          {Breakpoint:'≥ 1024px (Desktop)',Changes:'Full nav bar, full hero with parallax, portals 3-col grid, footer single row'},
+          {Breakpoint:'≥ 1440px (Wide)',Changes:'Max-width 1400px container, increased hero padding'}
+        ])
+    };
+    return wireframe + specPanel('home', specs);
+  },
+
+  oracle: function() {
+    var wireframe = '<div class="page-content">' +
+      '<div class="flex items-center gap-3 mb-5">' +
+        getIcon('eye','ico-5','#DC143C') +
+        '<h2 class="font-display text-lg text-white tracking-widest">ORACLE</h2>' +
+        '<span class="text-gray-500 text-xs">— Receive Your Transmission</span>' +
+      '</div>' +
+      '<div class="section-divider"></div>' +
+      wb('Page Header',
+        '<div class="text-center py-3">' +
+          '<div class="flex items-center justify-center gap-3">' +
+            '<span class="text-babyblue text-lg">✦</span>' +
+            '<span class="font-display text-sm text-white tracking-[0.3em]">THE ORACLE</span>' +
+            '<span class="text-babyblue text-lg">✦</span>' +
+          '</div>' +
+          '<div class="text-[0.6rem] text-gray-500 mt-1">Receive Your Transmission</div>' +
+        '</div>',
+        'Cosmic glyph decorations animate on page entry',
+        '',
+        ['Header entrance']
+      ) +
+      wb('Oracle Interface',
+        '<div class="flex flex-col items-center py-6">' +
+          '<div class="w-36 h-36 rounded-full border-2 border-dashed border-babyblue relative flex items-center justify-center">' +
+            '<div class="w-24 h-24 rounded-full border border-dashed border-crimson/40 flex items-center justify-center">' +
+              '<div class="w-10 h-10 rounded-full bg-crimson/20 border border-crimson/60 flex items-center justify-center">' +
+                getIcon('eye','ico-5','#DC143C') +
+              '</div>' +
+            '</div>' +
+            '<div class="absolute -top-1 text-[0.45rem] text-gold/60">☽ ✦ ☾</div>' +
+            '<div class="absolute -bottom-1 text-[0.45rem] text-gold/60">△ ◇ ○</div>' +
+          '</div>' +
+          '<div class="mt-4 w-full max-w-sm flex gap-2">' +
+            '<div class="wireframe-box !mb-0 flex-1 px-3 py-2 text-[0.6rem] text-gray-500">Ask the Oracle…</div>' +
+            '<div class="wireframe-box !mb-0 px-3 py-2 !border-crimson text-crimson text-[0.6rem]">TRANSMIT</div>' +
+          '</div>' +
+        '</div>',
+        'Orb pulses on idle (2s cycle), outer ring glyphs rotate at 15deg/s, input focus triggers cosmic flare effect',
+        'Circle scales to 70% on mobile, input full-width',
+        ['Orb idle pulse 2s','Glyph rotation 15°/s','Input focus flare']
+      ) +
+      wb('Transmission Display',
+        '<div class="wireframe-box !border-gold/30 mx-4 p-4 text-center">' +
+          '<div class="text-gold text-[0.55rem] font-display tracking-widest mb-2">⟐ TRANSMISSION RECEIVED ⟐</div>' +
+          '<div class="text-[0.6rem] text-gray-500">Oracle response text appears here with typewriter effect — styled as cosmic scroll/decree</div>' +
+        '</div>',
+        'Typewriter text reveal, 40ms per character. Cosmic ambient sound trigger on reveal. Panel expands from 0 height.',
+        'Full-width on mobile with reduced padding',
+        ['Typewriter 40ms','Sound trigger','Panel expand']
+      ) +
+      wb('Oracle History',
+        '<div class="flex gap-2 flex-wrap mt-2">' +
+          [1,2,3].map(function(i) { return '<div class="wireframe-box !mb-0 px-3 py-2 text-[0.5rem] flex-1 min-w-[120px]">' +
+            '<div class="text-gray-500">Transmission #' + i + '</div>' +
+            '<div class="text-[0.45rem] text-gray-600">2 days ago</div>' +
+          '</div>'; }).join('') +
+        '</div>',
+        'Accordion expand, fade-in cards. Collapsible section.',
+        'Moves below oracle on mobile, full-width cards',
+        ['Accordion','Fade-in']
+      ) +
+      wb('Guidance Modes',
+        '<div class="flex gap-2 justify-center flex-wrap">' +
+          ['Daily Guidance','Deep Inquiry','Cosmic Alignment'].map(function(m,i) { return '<div class="wireframe-box !mb-0 px-4 py-2 text-[0.6rem] ' + (i===0?'!border-crimson text-white':'text-gray-500') + '">' + m + '</div>'; }).join('') +
+        '</div>',
+        'Toggle active state with crimson glow border. Only one mode active at a time.',
+        'Modes stack vertically on mobile',
+        ['Mode toggle glow']
+      ) +
+      wb('Cross-Page Links',
+        '<div class="flex gap-3 justify-center flex-wrap py-2">' +
+          '<span class="text-[0.6rem] text-gray-500">Related:</span>' +
+          '<span class="cross-link text-[0.6rem]" data-nav="tarot">🂡 Tarot Spread</span>' +
+          '<span class="cross-link text-[0.6rem]" data-nav="codex">📖 Codex Decrees</span>' +
+          '<span class="cross-link text-[0.6rem]" data-nav="frequencies">〰️ Frequencies</span>' +
+        '</div>',
+        'Cross-page navigation links. Click to navigate to related page wireframes.',
+        '',
+        ['Cross-nav']
+      ) +
+    '</div>';
+    var specs = {
+      Layout: specTable([
+        {Section:'Header',Structure:'Flex center, column',Spacing:'py-12','Z-Index':'1'},
+        {Section:'Oracle Interface',Structure:'Flex column center, nested circles',Spacing:'py-16','Z-Index':'10'},
+        {Section:'Transmission',Structure:'Block, max-w-2xl centered',Spacing:'py-8 px-6','Z-Index':'5'},
+        {Section:'History',Structure:'Flex row wrap / sidebar',Spacing:'gap-4 p-4','Z-Index':'1'},
+        {Section:'Modes',Structure:'Flex row center',Spacing:'gap-3 py-8','Z-Index':'1'}
+      ]),
+      Components: specTable([
+        {Component:'Oracle Eye',Type:'SVG/Canvas',Description:'Animated pulsing orb with rotating glyph ring'},
+        {Component:'Input Field',Type:'Text input',Description:'Ceremonial styled input with focus flare'},
+        {Component:'Transmit Button',Type:'Button',Description:'Sends query, triggers oracle animation'},
+        {Component:'Transmission Panel',Type:'Expandable div',Description:'Typewriter text reveal area'},
+        {Component:'History Cards',Type:'Card list',Description:'Previous transmissions with timestamps'},
+        {Component:'Mode Selectors',Type:'Toggle buttons',Description:'3 guidance modes, single-select'},
+        {Component:'Cross Links',Type:'Portal links',Description:'Navigate to Tarot, Codex, Frequencies pages'}
+      ]),
+      Interactions: specTable([
+        {Element:'Oracle Orb',Trigger:'Idle',Behavior:'Pulsing glow 2s cycle',Duration:'continuous'},
+        {Element:'Glyph Ring',Trigger:'Always',Behavior:'Continuous rotation 15deg/s',Duration:'continuous'},
+        {Element:'Input',Trigger:'Focus',Behavior:'Cosmic flare effect on border',Duration:'400ms'},
+        {Element:'Transmit',Trigger:'Click',Behavior:'Oracle animation sequence, then typewriter response',Duration:'2-4s'},
+        {Element:'Mode Buttons',Trigger:'Click',Behavior:'Active state toggle with glow',Duration:'200ms'},
+        {Element:'Cross Links',Trigger:'Click',Behavior:'Navigate to linked page wireframe',Duration:'instant'}
+      ]),
+      Responsive: specTable([
+        {Breakpoint:'< 768px',Changes:'Oracle 70% scale, history below, modes vertical stack, input full-width'},
+        {Breakpoint:'768–1023px',Changes:'Oracle 85% scale, history sidebar collapses, modes horizontal'},
+        {Breakpoint:'≥ 1024px',Changes:'Full oracle with sidebar history, modes inline'}
+      ])
+    };
+    return wireframe + specPanel('oracle', specs);
+  },
+
+  tarot: function() {
+    var wireframe = '<div class="page-content">' +
+      '<div class="flex items-center gap-3 mb-5">' +
+        getIcon('layers','ico-5','#DC143C') +
+        '<h2 class="font-display text-lg text-white tracking-widest">TAROT</h2>' +
+        '<span class="text-gray-500 text-xs">— Symbolic Architecture</span>' +
+      '</div>' +
+      '<div class="section-divider"></div>' +
+      wb('Page Header',
+        '<div class="text-center py-3">' +
+          '<div class="font-display text-sm text-white tracking-[0.3em]">SYMBOLIC ARCHITECTURE</div>' +
+          '<div class="text-[0.6rem] text-gray-500 mt-1">Tarot as Computation, Not Fortune</div>' +
+        '</div>',
+        'Header entrance with staggered letter reveal',
+        '',
+        ['Letter stagger']
+      ) +
+      wb('Spread Selector',
+        '<div class="flex gap-2 justify-center flex-wrap">' +
+          ['3-Card','Celtic Cross','Single Draw','Queen\'s Spread'].map(function(s,i) { return '<div class="wireframe-box !mb-0 px-3 py-1.5 text-[0.6rem] ' + (i===0?'!border-crimson text-white':'text-gray-500') + '">' + s + '</div>'; }).join('') +
+        '</div>',
+        'Switching spread rearranges card positions with staggered 150ms delay animation',
+        'Scrolls horizontally on mobile',
+        ['Spread switch stagger']
+      ) +
+      wb('Card Spread Area',
+        '<div class="flex justify-center gap-4 py-6 flex-wrap">' +
+          ['PAST','PRESENT','FUTURE'].map(function(pos) { return '<div class="flex flex-col items-center">' +
+            '<div class="wireframe-box !mb-1 w-16 h-24 rounded-lg flex items-center justify-center">' +
+              '<div class="text-[0.45rem] text-babyblue">✦ ◇ ✦</div>' +
+            '</div>' +
+            '<span class="text-[0.5rem] text-gold tracking-wider">' + pos + '</span>' +
+          '</div>'; }).join('') +
+        '</div>',
+        'Cards flip on click (3D CSS transform 0.6s rotateY 180deg), hover: subtle 4px lift + enhanced shadow',
+        'Spread scales proportionally, maintains aspect ratios',
+        ['Card flip 3D 0.6s','Hover lift 4px','Staggered deal animation']
+      ) +
+      wb('Card Detail Panel',
+        '<div class="wireframe-box mx-4 p-3">' +
+          '<div class="flex gap-3 flex-wrap">' +
+            '<div class="wireframe-box !mb-0 w-16 h-24 rounded-lg flex items-center justify-center text-[0.45rem] text-gray-500 flex-shrink-0">Card Image</div>' +
+            '<div class="flex-1 min-w-[150px]">' +
+              '<div class="text-white text-[0.7rem] font-display mb-1">THE EMPRESS</div>' +
+              '<div class="text-[0.55rem] text-gray-500 space-y-1">' +
+                '<div><span class="text-babyblue">Symbolic Meaning:</span> Creation, abundance, sovereignty</div>' +
+                '<div><span class="text-babyblue">Oracle Connection:</span> Linked to <span class="cross-link" data-nav="oracle">Oracle guidance mode</span></div>' +
+                '<div><span class="text-babyblue">Position Context:</span> Present — current state</div>' +
+                '<div><span class="text-babyblue">Queen Energy:</span> Resonates with <span class="cross-link" data-nav="queen-energy">Queen Energy</span> sovereign attributes</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>',
+        'Slide-in from right on desktop (transform translateX), bottom sheet on mobile. Oracle Connection is a clickable cross-link.',
+        'Becomes bottom sheet modal on mobile (<768px)',
+        ['Slide-in right','Bottom sheet mobile']
+      ) +
+      wb('Symbolic Key',
+        '<div class="flex justify-center gap-6 flex-wrap py-2">' +
+          [['🔥','Fire','#ef4444'],['💧','Water','#3b82f6'],['🌍','Earth','#22c55e'],['💨','Air','#a78bfa']].map(function(item) { return '<div class="flex items-center gap-1.5">' +
+            '<span class="w-3 h-3 rounded-full" style="background:' + item[2] + '"></span>' +
+            '<span class="text-[0.55rem] text-gray-400">' + item[1] + '</span>' +
+          '</div>'; }).join('') +
+        '</div>',
+        'Static reference, subtle hover tooltips on each element',
+        '',
+        []
+      ) +
+      wb('Cross-Page Links',
+        '<div class="flex gap-3 justify-center flex-wrap py-2">' +
+          '<span class="text-[0.6rem] text-gray-500">Related:</span>' +
+          '<span class="cross-link text-[0.6rem]" data-nav="oracle">👁 Oracle Transmissions</span>' +
+          '<span class="cross-link text-[0.6rem]" data-nav="codex">📖 Codex Rituals</span>' +
+        '</div>',
+        'Cross-page navigation links to Oracle and Codex.',
+        '',
+        ['Cross-nav']
+      ) +
+    '</div>';
+    var specs = {
+      Layout: specTable([
+        {Section:'Header',Structure:'Flex column center',Spacing:'py-8','Z-Index':'1'},
+        {Section:'Spread Selector',Structure:'Flex row center, overflow-x',Spacing:'gap-3 py-4','Z-Index':'5'},
+        {Section:'Card Area',Structure:'Flex row center, dynamic positions',Spacing:'py-12 gap-6','Z-Index':'10'},
+        {Section:'Detail Panel',Structure:'Position absolute right / bottom sheet',Spacing:'p-6','Z-Index':'20'},
+        {Section:'Symbolic Key',Structure:'Flex row center',Spacing:'py-4 gap-6','Z-Index':'1'}
+      ]),
+      Components: specTable([
+        {Component:'Tarot Card',Type:'Interactive div',Description:'3D flip with front/back faces, cosmic back pattern'},
+        {Component:'Spread Selector',Type:'Tab bar',Description:'4 spread options, single-select'},
+        {Component:'Detail Panel',Type:'Slide panel',Description:'Card interpretation — Oracle Connection links to Oracle page'},
+        {Component:'Element Icons',Type:'Color dots',Description:'Fire/Water/Earth/Air reference indicators'},
+        {Component:'Position Label',Type:'Text label',Description:'Past/Present/Future position markers'}
+      ]),
+      Interactions: specTable([
+        {Element:'Cards',Trigger:'Click',Behavior:'3D flip reveal (rotateY 180deg)',Duration:'600ms'},
+        {Element:'Cards',Trigger:'Hover',Behavior:'Lift 4px + shadow enhance',Duration:'200ms'},
+        {Element:'Spread Tabs',Trigger:'Click',Behavior:'Cards rearrange to new layout with stagger',Duration:'150ms×n'},
+        {Element:'Detail Panel',Trigger:'Card select',Behavior:'Slide in from right (desktop) / up (mobile)',Duration:'400ms'},
+        {Element:'Oracle Link',Trigger:'Click',Behavior:'Navigate to Oracle page wireframe',Duration:'instant'},
+        {Element:'Symbols',Trigger:'Hover',Behavior:'Tooltip with extended meaning',Duration:'instant'}
+      ]),
+      Responsive: specTable([
+        {Breakpoint:'< 768px',Changes:'Cards scale 80%, detail = bottom sheet, spread selector scrolls horizontal'},
+        {Breakpoint:'768–1023px',Changes:'Cards scale 90%, detail panel overlay, spread tabs visible'},
+        {Breakpoint:'≥ 1024px',Changes:'Full card spread, detail slide-in sidebar, all tabs visible'}
+      ])
+    };
+    return wireframe + specPanel('tarot', specs);
+  },
+
+  frequencies: function() {
+    var wireframe = '<div class="page-content">' +
+      '<div class="flex items-center gap-3 mb-5">' +
+        getIcon('audio-lines','ico-5','#DC143C') +
+        '<h2 class="font-display text-lg text-white tracking-widest">FREQUENCIES</h2>' +
+        '<span class="text-gray-500 text-xs">— Sonic Architecture</span>' +
+      '</div>' +
+      '<div class="section-divider"></div>' +
+      wb('Page Header',
+        '<div class="text-center py-3">' +
+          '<div class="flex items-center justify-center gap-3">' +
+            '<span class="text-babyblue">〰️</span>' +
+            '<span class="font-display text-sm text-white tracking-[0.3em]">FREQUENCIES</span>' +
+            '<span class="text-babyblue">〰️</span>' +
+          '</div>' +
+          '<div class="text-[0.6rem] text-gray-500 mt-1">The Sonic Architecture of Lux186</div>' +
+        '</div>',
+        'Audio wave decoration animates on entry',
+        '',
+        ['Wave animation']
+      ) +
+      wb('Waveform Visualizer',
+        '<div class="wireframe-box mx-2 p-3 h-20 flex items-end justify-center gap-[2px]">' +
+          (function() { var bars = ''; for (var i = 0; i < 40; i++) { bars += '<div class="bg-babyblue/40 rounded-t" style="width:4px;height:' + (10 + Math.sin(i*0.5)*20 + Math.random()*15) + 'px;"></div>'; } return bars; })() +
+        '</div>',
+        'Real-time Web Audio API visualization. Responds to playing track. Cosmic gradient: crimson→babyblue→gold.',
+        'Full-width on all breakpoints, height reduces on mobile',
+        ['Audio reactive','Gradient animation']
+      ) +
+      wb('Track Library',
+        '<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">' +
+          ['Hello Jordyn','QUEEN OF THE FAR AWAY','LIFE\'S ANTHEM','JORDYN\'S ANTHEM'].map(function(t) { return '<div class="wireframe-box !mb-0 p-2">' +
+            '<div class="wireframe-box !mb-1 h-16 flex items-center justify-center text-[0.45rem] text-gray-600">Album Art</div>' +
+            '<div class="text-white text-[0.55rem] truncate">' + t + '</div>' +
+            '<div class="flex items-center justify-between mt-1">' +
+              '<span class="text-[0.45rem] text-gray-600">3:42</span>' +
+              '<span class="ico ico-3 text-crimson">▶</span>' +
+            '</div>' +
+          '</div>'; }).join('') +
+        '</div>',
+        'Hover: art scale 1.03, play button glow. Click: loads track into waveform visualizer.',
+        '2-col tablet, 1-col mobile, 4-col desktop',
+        ['Hover art scale','Play button glow','Track load']
+      ) +
+      wb('Now Playing Bar',
+        '<div class="wireframe-box !border-crimson/40 mx-2 p-2 flex items-center gap-3 flex-wrap">' +
+          '<div class="wireframe-box !mb-0 w-8 h-8 flex items-center justify-center flex-shrink-0"><span class="ico ico-3 text-gray-500">🎵</span></div>' +
+          '<div class="flex-1 min-w-[120px]">' +
+            '<div class="text-white text-[0.6rem]">Track Title</div>' +
+            '<div class="h-1 bg-gray-700 rounded mt-1"><div class="h-full bg-crimson rounded w-1/3"></div></div>' +
+          '</div>' +
+          '<div class="flex gap-2 items-center">' +
+            '<span class="ico ico-3 text-gray-500">⏮</span>' +
+            '<span class="ico ico-4 text-white">▶</span>' +
+            '<span class="ico ico-3 text-gray-500">⏭</span>' +
+            '<span class="ico ico-3 text-gray-500">🔊</span>' +
+          '</div>' +
+        '</div>',
+        'Fixed bottom bar, slides up on track select. Crimson progress bar with gold playhead dot.',
+        'Always visible, controls simplify on mobile',
+        ['Slide-up entrance','Progress animation']
+      ) +
+      wb('Frequency Modes',
+        '<div class="flex gap-2 justify-center flex-wrap">' +
+          ['Ceremonial','Ambient','Activation','Meditation'].map(function(m,i) { return '<div class="wireframe-box !mb-0 px-3 py-1.5 text-[0.55rem] ' + (i===0?'!border-gold text-gold':'text-gray-500') + '">' + m + '</div>'; }).join('') +
+        '</div>',
+        'Changes background atmosphere and color temperature of entire page. "Ceremonial" mode connects to <span class="cross-link" data-nav="queen-energy">Queen Energy</span> sovereign frequency.',
+        '',
+        ['Atmosphere shift','Color temp change']
+      ) +
+      wb('Sonic Lore',
+        '<div class="wireframe-box mx-4 p-3 text-center">' +
+          '<div class="text-[0.6rem] text-gray-500">Explanatory text block about the sonic identity philosophy of Lux186. Scroll-triggered reveal. The frequencies align with <span class="cross-link" data-nav="queen-energy">Queen Energy</span> sovereign attributes.</div>' +
+        '</div>',
+        'Scroll-triggered paragraph reveal with staggered fade-in',
+        'Full-width, reduced padding on mobile',
+        ['Scroll reveal']
+      ) +
+      wb('Cross-Page Links',
+        '<div class="flex gap-3 justify-center flex-wrap py-2">' +
+          '<span class="text-[0.6rem] text-gray-500">Related:</span>' +
+          '<span class="cross-link text-[0.6rem]" data-nav="queen-energy">👑 Queen Energy</span>' +
+          '<span class="cross-link text-[0.6rem]" data-nav="oracle">👁 Oracle Ceremonial Mode</span>' +
+          '<span class="cross-link text-[0.6rem]" data-nav="codex">📖 Codex Rituals</span>' +
+        '</div>',
+        'Cross-page navigation links. Click to navigate to related page wireframes.',
+        '',
+        ['Cross-nav']
+      ) +
+    '</div>';
+    var specs = {
+      Layout: specTable([
+        {Section:'Waveform',Structure:'Flex row, items-end, full-width',Spacing:'h-24 p-4','Z-Index':'5'},
+        {Section:'Track Library',Structure:'CSS Grid, auto-fill minmax(200px,1fr)',Spacing:'gap-6 p-6','Z-Index':'1'},
+        {Section:'Now Playing',Structure:'Fixed bottom, flex row',Spacing:'px-6 py-3','Z-Index':'50'},
+        {Section:'Modes',Structure:'Flex row center',Spacing:'gap-4 py-6','Z-Index':'1'},
+        {Section:'Sonic Lore',Structure:'Block, max-w-2xl center',Spacing:'py-12 px-6','Z-Index':'1'}
+      ]),
+      Components: specTable([
+        {Component:'Waveform',Type:'Canvas/Web Audio',Description:'Real-time frequency visualization with cosmic gradient'},
+        {Component:'Track Card',Type:'Interactive card',Description:'Album art, title, duration, play trigger'},
+        {Component:'Now Playing',Type:'Fixed bar',Description:'Transport controls, progress, volume'},
+        {Component:'Mode Toggles',Type:'Button group',Description:'4 atmosphere modes, "Ceremonial" links to Queen Energy'},
+        {Component:'Lore Block',Type:'Text section',Description:'Sonic philosophy content with cross-links'},
+        {Component:'Cross Links',Type:'Portal links',Description:'Navigate to Queen Energy, Oracle, Codex pages'}
+      ]),
+      Interactions: specTable([
+        {Element:'Track Card',Trigger:'Click',Behavior:'Load track, activate waveform, show now-playing',Duration:'300ms'},
+        {Element:'Waveform',Trigger:'Audio play',Behavior:'Real-time FFT visualization',Duration:'continuous'},
+        {Element:'Play/Pause',Trigger:'Click',Behavior:'Toggle playback state',Duration:'instant'},
+        {Element:'Mode Buttons',Trigger:'Click',Behavior:'Page atmosphere + color temperature shift',Duration:'800ms'},
+        {Element:'Progress Bar',Trigger:'Click/drag',Behavior:'Seek to position',Duration:'instant'},
+        {Element:'Cross Links',Trigger:'Click',Behavior:'Navigate to linked page wireframe',Duration:'instant'}
+      ]),
+      Responsive: specTable([
+        {Breakpoint:'< 768px',Changes:'Tracks 1-col, waveform reduced height, simplified controls'},
+        {Breakpoint:'768–1023px',Changes:'Tracks 2-col, full waveform, now-playing compact'},
+        {Breakpoint:'≥ 1024px',Changes:'Tracks 4-col grid, full waveform + now-playing bar'}
+      ])
+    };
+    return wireframe + specPanel('frequencies', specs);
+  },
+
+  'queen-energy': function() {
+    var wireframe = '<div class="page-content">' +
+      '<div class="flex items-center gap-3 mb-5">' +
+        getIcon('sparkles','ico-5','#DC143C') +
+        '<h2 class="font-display text-lg text-white tracking-widest">QUEEN ENERGY</h2>' +
+        '<span class="text-gray-500 text-xs">— The Sovereign Frequency</span>' +
+      '</div>' +
+      '<div class="section-divider"></div>' +
+      wb('Page Header',
+        '<div class="text-center py-3">' +
+          '<div class="font-display text-sm text-white tracking-[0.3em]">👑 QUEEN ENERGY</div>' +
+          '<div class="text-[0.6rem] text-gray-500 mt-1">The Sovereign Frequency</div>' +
+        '</div>',
+        'Crown glyph animates — subtle hover float',
+        '',
+        ['Crown float']
+      ) +
+      wb('Energy Portrait',
+        '<div class="flex justify-center py-6">' +
+          '<div class="relative">' +
+            '<div class="w-36 h-36 rounded-full border-2 border-dashed border-crimson/60 flex items-center justify-center">' +
+              '<div class="w-28 h-28 rounded-full border border-babyblue/30 flex items-center justify-center">' +
+                '<span class="text-[0.5rem] text-gray-500 text-center">Queen Jordyn<br/>Portrait</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="absolute inset-0 rounded-full border border-gold/20" style="transform:rotate(15deg);width:150px;height:150px;left:-7px;top:-7px;"></div>' +
+          '</div>' +
+        '</div>',
+        'Cosmic ring rotates slowly (20s full rotation), parallax shift on scroll, ring color pulses between crimson and gold',
+        'Portrait scales to fit viewport, rings adjust proportionally',
+        ['Ring rotation 20s','Parallax scroll','Color pulse']
+      ) +
+      wb('Sovereign Attributes',
+        '<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">' +
+          [['shield','Authority','Command with grace'],['flame','Transformation','Rise from every fire'],['lock','Protection','Sacred boundaries'],['arrow-up','Ascension','Continuous elevation']].map(function(item) { return '<div class="wireframe-box !mb-0 p-3 text-center">' +
+            getIcon(item[0],'ico-5','#89CFF0') +
+            '<div class="text-white text-[0.6rem] font-display mt-1">' + item[1] + '</div>' +
+            '<div class="text-[0.5rem] text-gray-500 mt-1">' + item[2] + '</div>' +
+          '</div>'; }).join('') +
+        '</div>',
+        'Staggered fade-in on scroll (200ms delay each), hover: icon glow pulse',
+        '2-col on mobile, 4-col on desktop',
+        ['Staggered fade 200ms','Icon glow pulse']
+      ) +
+      wb('The Declaration',
+        '<div class="wireframe-box mx-4 p-4 !border-gold/30">' +
+          '<div class="text-gold text-[0.55rem] font-display tracking-widest text-center mb-2">THE SOVEREIGN DECLARATION</div>' +
+          '<div class="space-y-2">' +
+            [1,2,3].map(function(i) { return '<div class="text-[0.55rem] text-gray-500 wireframe-box !mb-0 p-2">Manifesto paragraph ' + i + ' — ceremonial text block</div>'; }).join('') +
+          '</div>' +
+        '</div>',
+        'Ceremonial scroll effect — each paragraph reveals on scroll intersection. Gold cosmic border frame.',
+        'Full-width on all breakpoints',
+        ['Paragraph scroll reveal','Border frame glow']
+      ) +
+      wb('Lineage Section',
+        '<div class="wireframe-box p-3">' +
+          '<div class="flex gap-3 overflow-hidden">' +
+            ['Generation I','Generation II','Generation III','Generation IV'].map(function(g,i) {
+              var node = '<div class="wireframe-box !mb-0 px-3 py-2 text-[0.5rem] text-center flex-shrink-0 min-w-[100px]">' +
+                '<div class="text-babyblue">' + g + '</div>' +
+                '<div class="text-gray-600 text-[0.45rem]">Legacy node</div>' +
+              '</div>';
+              return i < 3 ? node + '<div class="flex items-center text-babyblue/40 text-lg">\u2192</div>' : node;
+            }).join('') +
+          '</div>' +
+        '</div>',
+        'Horizontal scroll on desktop, vertical timeline on mobile',
+        'Becomes vertical timeline on mobile',
+        ['Scroll snap']
+      ) +
+      wb('Energy Meter',
+        '<div class="flex justify-center py-3">' +
+          '<div class="wireframe-box !mb-0 w-32 h-32 rounded-full flex items-center justify-center relative">' +
+            '<div class="text-[0.5rem] text-gold font-display text-center">COSMIC<br/>ALIGNMENT</div>' +
+            '<div class="absolute w-1 h-12 bg-crimson/60 origin-bottom" style="bottom:50%;left:50%;transform:rotate(-30deg);border-radius:2px;"></div>' +
+          '</div>' +
+        '</div>',
+        'Needle animates to random position on page load (1.5s ease-out), ambient glow pulse on gauge border',
+        '',
+        ['Needle animation 1.5s','Ambient glow']
+      ) +
+      wb('Cross-Page Links',
+        '<div class="flex gap-3 justify-center flex-wrap py-2">' +
+          '<span class="text-[0.6rem] text-gray-500">Related:</span>' +
+          '<span class="cross-link text-[0.6rem]" data-nav="frequencies">〰️ Frequencies</span>' +
+          '<span class="cross-link text-[0.6rem]" data-nav="oracle">👁 Oracle</span>' +
+          '<span class="cross-link text-[0.6rem]" data-nav="codex">📖 Codex Lineage</span>' +
+        '</div>',
+        'Cross-page navigation links to related sections.',
+        '',
+        ['Cross-nav']
+      ) +
+    '</div>';
+    var specs = {
+      Layout: specTable([
+        {Section:'Portrait',Structure:'Flex center, relative positioned rings',Spacing:'py-16','Z-Index':'10'},
+        {Section:'Attributes',Structure:'CSS Grid 4-col',Spacing:'gap-6 py-12','Z-Index':'1'},
+        {Section:'Declaration',Structure:'Block, max-w-3xl center',Spacing:'py-16 px-8','Z-Index':'1'},
+        {Section:'Lineage',Structure:'Flex row, overflow-x scroll',Spacing:'gap-6 py-8','Z-Index':'1'},
+        {Section:'Energy Meter',Structure:'Flex center, relative positioned',Spacing:'py-12','Z-Index':'5'}
+      ]),
+      Components: specTable([
+        {Component:'Portrait Frame',Type:'Image + animated rings',Description:'Circular portrait with 3 rotating cosmic rings'},
+        {Component:'Attribute Cards',Type:'Icon cards',Description:'4 sovereign attributes with icons'},
+        {Component:'Declaration Block',Type:'Scroll-reveal text',Description:'Multi-paragraph manifesto with gold border'},
+        {Component:'Lineage Timeline',Type:'Horizontal scroll',Description:'Generational legacy nodes with connectors'},
+        {Component:'Energy Meter',Type:'Animated gauge',Description:'Decorative cosmic alignment gauge'},
+        {Component:'Cross Links',Type:'Portal links',Description:'Navigate to Frequencies, Oracle, Codex pages'}
+      ]),
+      Interactions: specTable([
+        {Element:'Portrait Rings',Trigger:'Always',Behavior:'Continuous rotation, each ring different speed',Duration:'20s/15s/25s'},
+        {Element:'Attribute Cards',Trigger:'Scroll',Behavior:'Staggered fade-in from below',Duration:'200ms delay each'},
+        {Element:'Declaration',Trigger:'Scroll',Behavior:'Each paragraph reveals on intersection',Duration:'600ms'},
+        {Element:'Lineage',Trigger:'Drag/scroll',Behavior:'Horizontal snap scroll',Duration:'300ms'},
+        {Element:'Meter Needle',Trigger:'Page load',Behavior:'Animated rotation to random angle',Duration:'1.5s'},
+        {Element:'Cross Links',Trigger:'Click',Behavior:'Navigate to linked page wireframe',Duration:'instant'}
+      ]),
+      Responsive: specTable([
+        {Breakpoint:'< 768px',Changes:'Portrait 60% scale, attributes 2-col, lineage vertical, meter smaller'},
+        {Breakpoint:'768–1023px',Changes:'Portrait 80%, attributes 2-col, lineage horizontal scroll'},
+        {Breakpoint:'≥ 1024px',Changes:'Full layout, portrait with parallax, attributes 4-col, horizontal lineage'}
+      ])
+    };
+    return wireframe + specPanel('queen-energy', specs);
+  },
+
+  artifacts: function() {
+    var wireframe = '<div class="page-content">' +
+      '<div class="flex items-center gap-3 mb-5">' +
+        getIcon('gem','ico-5','#DC143C') +
+        '<h2 class="font-display text-lg text-white tracking-widest">ARTIFACTS</h2>' +
+        '<span class="text-gray-500 text-xs">— Ceremonial Tools</span>' +
+      '</div>' +
+      '<div class="section-divider"></div>' +
+      wb('Page Header',
+        '<div class="text-center py-3">' +
+          '<div class="font-display text-sm text-white tracking-[0.3em]">💎 ARTIFACTS</div>' +
+          '<div class="text-[0.6rem] text-gray-500 mt-1">Ceremonial Tools of the Realm</div>' +
+        '</div>',
+        '',
+        '',
+        []
+      ) +
+      wb('Filter Bar',
+        '<div class="flex gap-2 justify-center flex-wrap">' +
+          ['All','Documents','Visuals','Audio','Ceremonial'].map(function(f,i) { return '<div class="wireframe-box !mb-0 px-3 py-1.5 text-[0.55rem] ' + (i===0?'!border-crimson text-white':'text-gray-500') + '">' + f + '</div>'; }).join('') +
+        '</div>',
+        'Toggle active with crimson underline, filters grid below. Multiple selection possible.',
+        'Scrolls horizontally on mobile',
+        ['Filter animation']
+      ) +
+      wb('Artifact Gallery — Masonry Grid',
+        '<div class="grid grid-cols-3 gap-3">' +
+          (function() { var cards = ''; for (var i = 0; i < 6; i++) { cards += '<div class="wireframe-box !mb-0 p-2" style="height:' + (80 + Math.random()*40) + 'px;">' +
+            '<div class="wireframe-box !mb-1 flex-1 h-1/2 flex items-center justify-center text-[0.4rem] text-gray-600">Image</div>' +
+            '<div class="text-white text-[0.5rem]">Artifact ' + (i+1) + '</div>' +
+            '<div class="flex items-center justify-between">' +
+              '<span class="text-[0.4rem] text-crimson">Ceremonial</span>' +
+              '<span class="text-[0.4rem] text-gray-600">Apr 2026</span>' +
+            '</div>' +
+          '</div>'; } return cards; })() +
+        '</div>',
+        'Hover: card elevates 6px + border glow pulse. Click: opens detail modal overlay.',
+        '3-col desktop, 2-col tablet, 1-col mobile',
+        ['Hover elevate 6px','Border glow','Modal open']
+      ) +
+      wb('Artifact Detail Modal',
+        '<div class="wireframe-box !border-gold/30 mx-4 p-4">' +
+          '<div class="flex items-start justify-between mb-2">' +
+            '<span class="text-gold text-[0.55rem] font-display tracking-widest">ARTIFACT DETAIL MODAL</span>' +
+            '<span class="text-gray-500 text-xs cursor-pointer">✕</span>' +
+          '</div>' +
+          '<div class="flex gap-3 flex-wrap">' +
+            '<div class="wireframe-box !mb-0 w-32 h-24 flex items-center justify-center text-[0.45rem] text-gray-500 flex-shrink-0">Large Image</div>' +
+            '<div class="flex-1 min-w-[150px] text-[0.5rem] space-y-1">' +
+              '<div class="text-white font-display">ARTIFACT NAME</div>' +
+              '<div class="text-gray-500">Full description text block</div>' +
+              '<div class="text-gray-600">Type: Document · Status: Sacred · Date: Apr 2026</div>' +
+              '<div class="wireframe-box !mb-0 px-3 py-1 text-crimson text-[0.5rem] inline-block mt-1">Download / View</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>',
+        'Backdrop blur 12px, slide-up entrance 400ms, close with X or backdrop click',
+        'Full-screen on mobile, centered modal on desktop',
+        ['Backdrop blur','Slide-up 400ms']
+      ) +
+      wb('Collection Stats',
+        '<div class="flex justify-center gap-6 flex-wrap py-2">' +
+          [['42','Total Artifacts'],['5','Categories'],['Apr 28, 2026','Latest Addition']].map(function(item) { return '<div class="text-center">' +
+            '<div class="text-babyblue font-display text-base">' + item[0] + '</div>' +
+            '<div class="text-[0.5rem] text-gray-500">' + item[1] + '</div>' +
+          '</div>'; }).join('') +
+        '</div>',
+        'Counter animation (count-up from 0) on scroll into view',
+        '',
+        ['Count-up animation']
+      ) +
+      wb('Cross-Page Links',
+        '<div class="flex gap-3 justify-center flex-wrap py-2">' +
+          '<span class="text-[0.6rem] text-gray-500">Related:</span>' +
+          '<span class="cross-link text-[0.6rem]" data-nav="codex">📖 Codex Archives</span>' +
+          '<span class="cross-link text-[0.6rem]" data-nav="queen-energy">👑 Queen Energy</span>' +
+        '</div>',
+        'Cross-page navigation links.',
+        '',
+        ['Cross-nav']
+      ) +
+    '</div>';
+    var specs = {
+      Layout: specTable([
+        {Section:'Filter Bar',Structure:'Flex row center, overflow-x',Spacing:'gap-3 py-6','Z-Index':'5'},
+        {Section:'Gallery',Structure:'Masonry CSS columns / Grid auto-rows',Spacing:'gap-6 p-6','Z-Index':'1'},
+        {Section:'Detail Modal',Structure:'Fixed overlay, centered content',Spacing:'p-8','Z-Index':'100'},
+        {Section:'Stats',Structure:'Flex row center',Spacing:'gap-8 py-6','Z-Index':'1'}
+      ]),
+      Components: specTable([
+        {Component:'Filter Buttons',Type:'Toggle group',Description:'Category filters with crimson active state'},
+        {Component:'Artifact Card',Type:'Interactive card',Description:'Image, title, tag, date — masonry layout'},
+        {Component:'Detail Modal',Type:'Overlay modal',Description:'Full artifact info with backdrop blur'},
+        {Component:'Stats Counter',Type:'Animated counters',Description:'Count-up on scroll intersection'},
+        {Component:'Cross Links',Type:'Portal links',Description:'Navigate to Codex, Queen Energy pages'}
+      ]),
+      Interactions: specTable([
+        {Element:'Filter Buttons',Trigger:'Click',Behavior:'Toggle filter, animate grid re-layout',Duration:'400ms'},
+        {Element:'Artifact Card',Trigger:'Hover',Behavior:'Elevate 6px + cosmic border glow',Duration:'200ms'},
+        {Element:'Artifact Card',Trigger:'Click',Behavior:'Open detail modal with backdrop',Duration:'400ms'},
+        {Element:'Modal Close',Trigger:'Click X/backdrop',Behavior:'Slide down + fade out',Duration:'300ms'},
+        {Element:'Stats',Trigger:'Scroll into view',Behavior:'Count from 0 to value',Duration:'1.5s'},
+        {Element:'Cross Links',Trigger:'Click',Behavior:'Navigate to linked page wireframe',Duration:'instant'}
+      ]),
+      Responsive: specTable([
+        {Breakpoint:'< 768px',Changes:'Gallery 1-col, modal full-screen, filters scroll horizontal, stats stack'},
+        {Breakpoint:'768–1023px',Changes:'Gallery 2-col, modal 80% width, filters visible'},
+        {Breakpoint:'≥ 1024px',Changes:'Gallery 3-col masonry, modal 60% width centered'}
+      ])
+    };
+    return wireframe + specPanel('artifacts', specs);
+  },
+
+  codex: function() {
+    var wireframe = '<div class="page-content">' +
+      '<div class="flex items-center gap-3 mb-5">' +
+        getIcon('book-open','ico-5','#DC143C') +
+        '<h2 class="font-display text-lg text-white tracking-widest">CODEX</h2>' +
+        '<span class="text-gray-500 text-xs">— The Living Law</span>' +
+      '</div>' +
+      '<div class="section-divider"></div>' +
+      wb('Page Header',
+        '<div class="text-center py-3">' +
+          '<div class="font-display text-sm text-white tracking-[0.3em]">📖 THE CODEX</div>' +
+          '<div class="text-[0.6rem] text-gray-500 mt-1">The Living Law of Lux186</div>' +
+        '</div>',
+        '',
+        '',
+        []
+      ) +
+      wb('Search Bar',
+        '<div class="mx-4">' +
+          '<div class="wireframe-box !mb-0 px-4 py-2 flex items-center gap-2">' +
+            '<span class="ico ico-4" style="color:#89CFF080;">🔍</span>' +
+            '<span class="text-[0.6rem] text-gray-500 flex-1">Search the Codex…</span>' +
+          '</div>' +
+        '</div>',
+        'Focus: cosmic border glow. Real-time search filters chapter content below. Debounced 300ms.',
+        'Full-width on all breakpoints',
+        ['Focus glow','Real-time filter']
+      ) +
+      wb('Chapter Navigation + Content Reader',
+        '<div class="flex gap-3 mt-3 flex-wrap">' +
+          '<div class="wireframe-box w-full lg:w-40 p-2 flex-shrink-0">' +
+            '<div class="text-babyblue text-[0.55rem] font-display mb-2">CHAPTERS</div>' +
+            '<div class="text-[0.5rem] py-1 px-2 text-white border-l-2 border-crimson">I: Origin</div>' +
+            '<div class="text-[0.5rem] py-1 px-2 text-gray-500">II: Laws</div>' +
+            '<div class="text-[0.5rem] py-1 px-2 text-gray-500">III: Decrees</div>' +
+            '<div class="text-[0.5rem] py-1 px-2 text-gray-500 flex items-center gap-1">IV: Rituals <span class="cross-link text-[0.4rem]" data-nav="oracle" title="→ Oracle">⟶ 👁</span></div>' +
+            '<div class="text-[0.5rem] py-1 px-2 text-gray-500">V: Prophecies</div>' +
+            '<div class="text-[0.5rem] py-1 px-2 text-gray-500 flex items-center gap-1">VI: Lineage <span class="cross-link text-[0.4rem]" data-nav="queen-energy" title="→ Queen Energy">⟶ 👑</span></div>' +
+          '</div>' +
+          '<div class="wireframe-box flex-1 p-3 min-w-[200px]" style="min-height:160px;">' +
+            '<div class="text-white text-[0.65rem] font-display mb-2">CHAPTER I: ORIGIN</div>' +
+            '<div class="text-[0.55rem] text-gray-500 space-y-2">' +
+              '<div class="wireframe-box !mb-0 p-2">Heading block — ceremonial typography</div>' +
+              '<div>Body text paragraph styled on cosmic parchment background…</div>' +
+              '<div class="wireframe-box !mb-0 p-2 !border-gold/40">' +
+                '<div class="text-gold text-[0.5rem] flex items-center gap-1">' + getIcon('stamp','ico-3','#FFD700') + ' DECREE CALLOUT</div>' +
+                '<div class="text-gray-400 text-[0.45rem]">Official decree text with gold border and seal icon</div>' +
+              '</div>' +
+              '<div>Continued body text — the <span class="cross-link" data-nav="oracle">Oracle</span> speaks through the decrees. The <span class="cross-link" data-nav="tarot">Tarot</span> symbolic architecture is referenced here. See also <span class="cross-link" data-nav="frequencies">Frequencies</span> for sonic rituals.</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="wireframe-box w-full lg:w-20 p-2 flex-shrink-0 hidden lg:block">' +
+            '<div class="text-[0.5rem] text-gray-500 font-display mb-2">MAP</div>' +
+            '<div class="space-y-1">' +
+              [1,2,3,4,5].map(function(i) { return '<div class="h-1.5 rounded" style="background:' + (i<=2?'#DC143C44':'#333360') + ';"></div>'; }).join('') +
+            '</div>' +
+            '<div class="text-[0.45rem] text-gold mt-2">⚑ Bookmark</div>' +
+          '</div>' +
+        '</div>',
+        'Accordion expand/collapse on chapters. Smooth scroll between sections. Sticky chapter nav. Decree callouts have distinct entrance animation. Chapter IV (Rituals) cross-links to Oracle, Chapter VI (Lineage) cross-links to Queen Energy.',
+        'Chapter nav becomes top dropdown on mobile. Mini-map hidden on mobile. Content reader full-width.',
+        ['Accordion','Smooth scroll','Sticky nav','Decree entrance','Cross-page links']
+      ) +
+      wb('Cross-Page Links',
+        '<div class="flex gap-3 justify-center flex-wrap py-2">' +
+          '<span class="text-[0.6rem] text-gray-500">Related Pages:</span>' +
+          '<span class="cross-link text-[0.6rem]" data-nav="oracle">👁 Oracle — Rituals</span>' +
+          '<span class="cross-link text-[0.6rem]" data-nav="queen-energy">👑 Queen Energy — Lineage</span>' +
+          '<span class="cross-link text-[0.6rem]" data-nav="tarot">🂡 Tarot — Symbolic</span>' +
+          '<span class="cross-link text-[0.6rem]" data-nav="artifacts">💎 Artifacts — Sacred Tools</span>' +
+        '</div>',
+        'Cross-page navigation links with subtle indicators. Click to navigate to related page wireframes.',
+        '',
+        ['Cross-nav']
+      ) +
+    '</div>';
+    var specs = {
+      Layout: specTable([
+        {Section:'Search',Structure:'Block, full-width',Spacing:'py-4 px-6','Z-Index':'5'},
+        {Section:'Chapter Nav',Structure:'Sidebar left, sticky top-20',Spacing:'w-200px p-4','Z-Index':'10'},
+        {Section:'Content Reader',Structure:'Main column, max-w-3xl',Spacing:'px-8 py-6','Z-Index':'1'},
+        {Section:'Mini-Map',Structure:'Sidebar right, sticky top-20',Spacing:'w-80px p-4','Z-Index':'10'},
+        {Section:'Decree Callouts',Structure:'Block, gold border left',Spacing:'p-6 my-4','Z-Index':'2'}
+      ]),
+      Components: specTable([
+        {Component:'Search Input',Type:'Text input',Description:'Full-width cosmic styled search with live filtering'},
+        {Component:'Chapter List',Type:'Accordion nav',Description:'6 chapters — Ch IV links to Oracle, Ch VI links to Queen Energy'},
+        {Component:'Content Area',Type:'Scrollable reader',Description:'Ceremonial document with cross-page links in body text'},
+        {Component:'Mini-Map',Type:'Progress indicator',Description:'Visual reading progress with bookmark dots'},
+        {Component:'Decree Block',Type:'Callout',Description:'Gold-bordered special content blocks with seal'},
+        {Component:'Bookmark',Type:'Interactive marker',Description:'Click to save position, persisted locally'},
+        {Component:'Cross Links',Type:'Portal links',Description:'Navigate to Oracle, Queen Energy, Tarot, Artifacts pages'}
+      ]),
+      Interactions: specTable([
+        {Element:'Search',Trigger:'Input',Behavior:'Live filter chapters/content, 300ms debounce',Duration:'300ms'},
+        {Element:'Chapter Links',Trigger:'Click',Behavior:'Smooth scroll to section, highlight active',Duration:'600ms'},
+        {Element:'Chapter Cross-Links',Trigger:'Click',Behavior:'Navigate to linked page wireframe (Oracle/Queen Energy)',Duration:'instant'},
+        {Element:'Mini-Map',Trigger:'Click',Behavior:'Jump to corresponding section',Duration:'400ms'},
+        {Element:'Bookmark',Trigger:'Click',Behavior:'Save position to localStorage',Duration:'instant'},
+        {Element:'Decree Block',Trigger:'Scroll',Behavior:'Slide-in from left with gold glow',Duration:'500ms'},
+        {Element:'Body Cross-Links',Trigger:'Click',Behavior:'Navigate to referenced page wireframe',Duration:'instant'}
+      ]),
+      Responsive: specTable([
+        {Breakpoint:'< 768px',Changes:'Chapter nav = top dropdown, no mini-map, reader full-width, search full-width'},
+        {Breakpoint:'768–1023px',Changes:'Chapter nav sidebar visible, no mini-map, reader flex-1'},
+        {Breakpoint:'≥ 1024px',Changes:'Full 3-column layout: nav + reader + mini-map'}
+      ])
+    };
+    return wireframe + specPanel('codex', specs);
+  },
+
+  'portal-hub': function() {
+    var wireframe = '<div class="page-content">' +
+      '<div class="flex items-center gap-3 mb-5">' +
+        getIcon('network','ico-5','#DC143C') +
+        '<h2 class="font-display text-lg text-white tracking-widest">PORTAL HUB</h2>' +
+        '<span class="text-gray-500 text-xs">— Multiverse Gateway</span>' +
+      '</div>' +
+      '<div class="section-divider"></div>' +
+      wb('Page Header',
+        '<div class="text-center py-3">' +
+          '<div class="font-display text-sm text-white tracking-[0.3em]">🌐 PORTAL HUB</div>' +
+          '<div class="text-[0.6rem] text-gray-500 mt-1">The Multiverse Gateway</div>' +
+        '</div>',
+        '',
+        '',
+        []
+      ) +
+      wb('Portal Map — Cosmic Constellation',
+        '<div class="relative py-8 flex justify-center">' +
+          '<div class="relative" style="width:280px;height:240px;" id="constellation-map">' +
+            '<!-- Connection lines -->' +
+            '<svg class="absolute inset-0 w-full h-full" style="pointer-events:none;" id="constellation-lines">' +
+              '<line x1="140" y1="30" x2="60" y2="90" stroke="#89CFF044" stroke-width="1" stroke-dasharray="4" class="conn-line" data-connects="home,oracle"/>' +
+              '<line x1="140" y1="30" x2="220" y2="90" stroke="#89CFF044" stroke-width="1" stroke-dasharray="4" class="conn-line" data-connects="home,tarot"/>' +
+              '<line x1="60" y1="90" x2="60" y2="160" stroke="#89CFF044" stroke-width="1" stroke-dasharray="4" class="conn-line" data-connects="oracle,frequencies"/>' +
+              '<line x1="220" y1="90" x2="220" y2="160" stroke="#89CFF044" stroke-width="1" stroke-dasharray="4" class="conn-line" data-connects="tarot,queen-energy"/>' +
+              '<line x1="140" y1="120" x2="60" y2="90" stroke="#DC143C22" stroke-width="1" stroke-dasharray="4" class="conn-line" data-connects="home,oracle"/>' +
+              '<line x1="140" y1="120" x2="220" y2="90" stroke="#DC143C22" stroke-width="1" stroke-dasharray="4" class="conn-line" data-connects="home,tarot"/>' +
+              '<line x1="140" y1="120" x2="140" y2="200" stroke="#89CFF044" stroke-width="1" stroke-dasharray="4" class="conn-line" data-connects="home,codex"/>' +
+            '</svg>' +
+            '<!-- Portals -->' +
+            '<div class="constellation-portal" style="left:115px;top:5px;" data-portal="home" data-nav="home">' +
+              '<div class="hex-border" style="width:50px;height:44px;"><div class="hexagon" style="width:46px;height:40px;"><span class="ico ico-3 text-gold">👑</span></div></div>' +
+              '<div class="text-[0.4rem] text-center text-gray-400 mt-1">Home</div>' +
+              '<span class="portal-tooltip">Home · Enter Portal →</span>' +
+            '</div>' +
+            '<div class="constellation-portal" style="left:35px;top:70px;" data-portal="oracle" data-nav="oracle">' +
+              '<div class="circle-portal" style="width:44px;height:44px;"><span class="ico ico-3 text-babyblue">👁</span></div>' +
+              '<div class="text-[0.4rem] text-center text-gray-400 mt-1">Oracle</div>' +
+              '<span class="portal-tooltip">Oracle · Enter Portal →</span>' +
+            '</div>' +
+            '<div class="constellation-portal" style="left:195px;top:70px;" data-portal="tarot" data-nav="tarot">' +
+              '<div class="circle-portal" style="width:44px;height:44px;"><span class="ico ico-3 text-babyblue">🃏</span></div>' +
+              '<div class="text-[0.4rem] text-center text-gray-400 mt-1">Tarot</div>' +
+              '<span class="portal-tooltip">Tarot · Enter Portal →</span>' +
+            '</div>' +
+            '<div class="absolute" style="left:115px;top:100px;">' +
+              '<a href="https://www.youtube.com" target="_blank" rel="noopener" class="constellation-portal" style="display:block;position:relative;" data-portal="external">' +
+                '<div class="hex-border" style="width:50px;height:44px;"><div class="hexagon" style="width:46px;height:40px;"><span class="ico ico-3 text-crimson">▶</span></div></div>' +
+                '<div class="text-[0.4rem] text-center text-gray-400 mt-1">YouTube</div>' +
+                '<span class="portal-tooltip">YouTube · External ↗</span>' +
+              '</a>' +
+            '</div>' +
+            '<div class="constellation-portal" style="left:25px;top:145px;" data-portal="frequencies" data-nav="frequencies">' +
+              '<div class="triangle-portal" style="width:44px;height:38px;"><span class="ico ico-3 text-babyblue" style="margin-top:8px;">〰️</span></div>' +
+              '<div class="text-[0.4rem] text-center text-gray-400 mt-1">Freq</div>' +
+              '<span class="portal-tooltip">Frequencies · Enter Portal →</span>' +
+            '</div>' +
+            '<div class="constellation-portal" style="left:200px;top:145px;" data-portal="queen-energy" data-nav="queen-energy">' +
+              '<div class="triangle-portal" style="width:44px;height:38px;"><span class="ico ico-3 text-babyblue" style="margin-top:8px;">✨</span></div>' +
+              '<div class="text-[0.4rem] text-center text-gray-400 mt-1">Queen</div>' +
+              '<span class="portal-tooltip">Queen Energy · Enter Portal →</span>' +
+            '</div>' +
+            '<div class="constellation-portal" style="left:80px;top:185px;" data-portal="artifacts" data-nav="artifacts">' +
+              '<div class="circle-portal" style="width:44px;height:44px;border-color:#89CFF0;"><span class="ico ico-3 text-babyblue">💎</span></div>' +
+              '<div class="text-[0.4rem] text-center text-gray-400 mt-1">Artifacts</div>' +
+              '<span class="portal-tooltip">Artifacts · Enter Portal →</span>' +
+            '</div>' +
+            '<div class="constellation-portal" style="left:155px;top:185px;" data-portal="codex" data-nav="codex">' +
+              '<div class="circle-portal" style="width:44px;height:44px;border-color:#89CFF0;"><span class="ico ico-3 text-babyblue">📖</span></div>' +
+              '<div class="text-[0.4rem] text-center text-gray-400 mt-1">Codex</div>' +
+              '<span class="portal-tooltip">Codex · Enter Portal →</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>',
+        'Every portal (except YouTube) is clickable → navigates to that page wireframe. Hover: scale 1.1x + crimson glow + "Enter Portal →" tooltip. Connection lines pulse brighter when either node is hovered.',
+        'Vertical constellation on mobile, scaled proportionally',
+        ['Portal hover glow+rotate','Line pulse 3s','Constellation rotation 60s','Click navigation']
+      ) +
+      wb('Portal Cards',
+        '<div class="flex gap-3 overflow-x-auto pb-2">' +
+          [['Home','Internal','Active','#22c55e','home'],['Oracle','Internal','Active','#22c55e','oracle'],['Tarot','Internal','Active','#22c55e','tarot'],['Frequencies','Internal','Active','#22c55e','frequencies'],['Queen Energy','Internal','Active','#22c55e','queen-energy'],['Artifacts','Internal','Active','#22c55e','artifacts'],['Codex','Internal','Active','#22c55e','codex']].map(function(item) {
+            return '<div class="wireframe-box !mb-0 p-2 min-w-[120px] flex-shrink-0 portal-card-click" data-nav="' + item[4] + '">' +
+              '<div class="flex items-center justify-between">' +
+                '<div class="text-white text-[0.55rem] font-display">' + item[0] + '</div>' +
+                '<span class="card-arrow text-crimson text-[0.5rem]">→</span>' +
+              '</div>' +
+              '<div class="text-[0.45rem] text-gray-600">' + item[1] + '</div>' +
+              '<div class="flex items-center gap-1 mt-1">' +
+                '<span class="w-1.5 h-1.5 rounded-full" style="background:' + item[3] + '"></span>' +
+                '<span class="text-[0.4rem]" style="color:' + item[3] + '">' + item[2] + '</span>' +
+              '</div>' +
+            '</div>';
+          }).join('') +
+        '</div>',
+        'Horizontal scroll with snap-to-card behavior. Each card is clickable → navigates to page wireframe. Hover: lift + crimson border glow + arrow appears.',
+        'Horizontal scroll on all breakpoints, card width fixed',
+        ['Scroll snap','Hover glow','Click navigation']
+      ) +
+      wb('Realm Status Dashboard',
+        '<div class="flex justify-center gap-6 flex-wrap py-3">' +
+          [['8','Active Portals','#22c55e'],['14','Connections','#89CFF0'],['Phase II','Expansion','#FFD700']].map(function(item) { return '<div class="wireframe-box !mb-0 px-4 py-3 text-center">' +
+            '<div class="font-display text-lg" style="color:' + item[2] + '">' + item[0] + '</div>' +
+            '<div class="text-[0.5rem] text-gray-500">' + item[1] + '</div>' +
+          '</div>'; }).join('') +
+        '</div>',
+        'Animated counters count up from 0. Status indicators with colored pulse dots.',
+        '2-col grid on mobile',
+        ['Count-up animation','Status pulse']
+      ) +
+      wb('Quick Navigate',
+        '<div class="flex justify-center gap-3 flex-wrap py-2">' +
+          [['Home','home'],['Oracle','oracle'],['Tarot','tarot'],['Frequencies','frequencies'],['Queen Energy','queen-energy'],['Artifacts','artifacts'],['Codex','codex']].map(function(item) { return '<div class="wireframe-box !mb-0 px-3 py-1.5 text-[0.5rem] text-babyblue portal-card-click" data-nav="' + item[1] + '">' +
+            '<span>' + item[0] + '</span>' +
+            '<span class="card-arrow text-crimson ml-1">→</span>' +
+          '</div>'; }).join('') +
+        '</div>',
+        'Immediate navigation on click. Hover: glow effect + arrow appears. All links navigate to page wireframe.',
+        '',
+        ['Hover glow','Click navigation']
+      ) +
+    '</div>';
+    var specs = {
+      Layout: specTable([
+        {Section:'Portal Map',Structure:'Relative positioned, constellation layout',Spacing:'py-16','Z-Index':'10'},
+        {Section:'Portal Cards',Structure:'Flex row, overflow-x, scroll-snap',Spacing:'gap-4 py-6','Z-Index':'1'},
+        {Section:'Realm Status',Structure:'Flex row center',Spacing:'gap-8 py-8','Z-Index':'1'},
+        {Section:'Quick Nav',Structure:'Flex row wrap center',Spacing:'gap-3 py-4','Z-Index':'1'}
+      ]),
+      Components: specTable([
+        {Component:'Portal Shape',Type:'Clickable CSS clip-path',Description:'Hexagons, circles, triangles — all clickable except YouTube (external)'},
+        {Component:'Connection Lines',Type:'SVG lines',Description:'Dashed animated lines, pulse on node hover'},
+        {Component:'Portal Card',Type:'Clickable card',Description:'Name, destination, status — click navigates to page'},
+        {Component:'Status Counter',Type:'Animated number',Description:'Count-up from 0 with colored accent'},
+        {Component:'Quick Links',Type:'Clickable buttons',Description:'Fast navigation — all link to page wireframes'}
+      ]),
+      Interactions: specTable([
+        {Element:'Portals',Trigger:'Hover',Behavior:'Scale 1.1x + crimson glow + "Enter Portal →" tooltip',Duration:'300ms'},
+        {Element:'Portals',Trigger:'Click',Behavior:'Navigate to destination page wireframe',Duration:'instant'},
+        {Element:'Connection Lines',Trigger:'Node hover',Behavior:'Connected lines pulse brighter',Duration:'continuous'},
+        {Element:'Portal Cards',Trigger:'Click',Behavior:'Navigate to page wireframe',Duration:'instant'},
+        {Element:'Portal Cards',Trigger:'Hover',Behavior:'Lift + border glow + arrow appears',Duration:'300ms'},
+        {Element:'Quick Nav',Trigger:'Click',Behavior:'Navigate to page wireframe',Duration:'instant'},
+        {Element:'Counters',Trigger:'Scroll',Behavior:'Count from 0 to value',Duration:'1.5s'}
+      ]),
+      Responsive: specTable([
+        {Breakpoint:'< 768px',Changes:'Constellation vertical, portals rearranged linearly, cards stack, status 2-col'},
+        {Breakpoint:'768–1023px',Changes:'Constellation scaled 80%, cards scroll horizontal, status inline'},
+        {Breakpoint:'≥ 1024px',Changes:'Full constellation, horizontal card scroll, status row'}
+      ])
+    };
+    return wireframe + specPanel('portal-hub', specs);
+  }
+};
+
+// =========== RENDER ===========
+function renderAll() {
+  renderNav('desktop-nav-links');
+  renderNav('mobile-nav-links');
+  var container = document.getElementById('page-content');
+  container.innerHTML = pageRenderers[activePage]();
+  bindSpecTabs();
+  bindConstellationHover();
+  updateBreadcrumb(activePage, false);
+}
+
+function bindConstellationHover() {
+  // Store original stroke values first
+  document.querySelectorAll('.conn-line').forEach(function(line) {
+    line.dataset.origStroke = line.getAttribute('stroke');
+  });
+  // Make constellation portal nodes highlight connected lines on hover
+  document.querySelectorAll('.constellation-portal[data-portal]').forEach(function(portal) {
+    var portalId = portal.dataset.portal;
+    portal.addEventListener('mouseenter', function() {
+      document.querySelectorAll('.conn-line').forEach(function(line) {
+        var connects = line.dataset.connects || '';
+        if (connects.includes(portalId)) {
+          line.setAttribute('stroke', '#DC143C88');
+          line.setAttribute('stroke-width', '2');
+        }
+      });
+    });
+    portal.addEventListener('mouseleave', function() {
+      document.querySelectorAll('.conn-line').forEach(function(line) {
+        var origStroke = line.dataset.origStroke || '#89CFF044';
+        line.setAttribute('stroke', origStroke);
+        line.setAttribute('stroke-width', '1');
+      });
+    });
+  });
+}
+
+function bindSpecTabs() {
+  document.querySelectorAll('.spec-tab-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var tabId = btn.dataset.specTab;
+      var parent = btn.closest('.border');
+      parent.querySelectorAll('.spec-tab-btn').forEach(function(b) { b.classList.remove('active'); });
+      parent.querySelectorAll('.spec-content').forEach(function(c) { c.classList.remove('active'); });
+      btn.classList.add('active');
+      var target = document.getElementById('spec-' + tabId);
+      if (target) target.classList.add('active');
+    });
+  });
+}
+
+// =========== DEVICE TOGGLE ===========
+document.querySelectorAll('.device-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.device-btn').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    activeDevice = btn.dataset.device;
+    var container = document.getElementById('wireframe-container');
+    if (activeDevice === '1440') {
+      container.style.maxWidth = '100%';
+    } else {
+      container.style.maxWidth = activeDevice + 'px';
+    }
+  });
+});
+
+// =========== MOBILE SIDEBAR ===========
+function openMobileSidebar() {
+  document.getElementById('mobile-sidebar').classList.remove('-translate-x-full');
+  document.getElementById('mobile-sidebar-overlay').classList.remove('hidden');
+}
+function closeMobileSidebar() {
+  document.getElementById('mobile-sidebar').classList.add('-translate-x-full');
+  document.getElementById('mobile-sidebar-overlay').classList.add('hidden');
+}
+document.getElementById('open-mobile-sidebar').addEventListener('click', openMobileSidebar);
+document.getElementById('close-mobile-sidebar').addEventListener('click', closeMobileSidebar);
+document.getElementById('mobile-sidebar-overlay').addEventListener('click', closeMobileSidebar);
+
+// =========== INIT ===========
+renderAll();
+</script>
+
+<script>
+/* FAILSAFE: Independent event delegation script for data-nav navigation.
+   This is a completely separate script block so it runs even if the main script has errors.
+   It walks UP the DOM tree from any click/touch target to find a parent with data-nav. */
+(function(){
+  function findNav(el){
+    for(var i=0;i<25&&el&&el!==document.body;i++){
+      if(el.getAttribute&&el.getAttribute('data-nav')) return el.getAttribute('data-nav');
+      el=el.parentElement;
+    }
+    return null;
+  }
+  document.addEventListener('click',function(e){
+    var p=findNav(e.target);
+    if(p&&typeof navigateToPage==='function'){
+      e.preventDefault();
+      e.stopPropagation();
+      navigateToPage(p,'portal');
+    }
+  },true);
+  document.addEventListener('touchend',function(e){
+    var p=findNav(e.target);
+    if(p&&typeof navigateToPage==='function'){
+      e.preventDefault();
+      navigateToPage(p,'portal');
+    }
+  },{passive:false,capture:true});
+})();
+</script>
+</body>
+</html>
